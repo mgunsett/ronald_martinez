@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Image, Text } from '@chakra-ui/react'
+import { Box, Flex, Grid, Image, Text } from '@chakra-ui/react'
 import { FiArrowRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
+import { noMotion, onHover } from '../../styles/interaction'
 
 // Prensa "En portada": una nota por vez en grande, con la foto de esa etapa y
 // el escudo del club, y abajo una pestaña por medio con una barra que avanza.
@@ -119,8 +120,8 @@ export default function PressSection() {
 
   return (
     <Box as="section" id="prensa" ref={secRef} bg="brand.dark" px={{ base: 5, lg: 10 }} py={{ base: 16, lg: 24 }}>
-      <Box maxW="1400px" mx="auto" sx={css}>
-        <Box className="mast">
+      <Box maxW="1400px" mx="auto">
+        <Flex justify="space-between" align="flex-end" gap="20px" pb="18px" borderBottom="2px solid white" mb={{ base: '22px', lg: '34px' }}>
           <Box>
             <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em" textTransform="uppercase" color={C.gold}>
               En los medios
@@ -129,121 +130,117 @@ export default function PressSection() {
               Prensa
             </Text>
           </Box>
-          <Box className="ed">
-            Edición N.º <Box as="b">{playerData.number}</Box>
+          <Box {...label} textAlign="right" fontSize="11px" letterSpacing="0.22em" color={C.gray} lineHeight={1.8}>
+            Edición N.º <Box as="b" color={C.gold}>{playerData.number}</Box>
             {season && <><br />Temporada {season}</>}
           </Box>
-        </Box>
+        </Flex>
 
-        <Box className="stage" id="pr-stage" role="tabpanel" aria-labelledby={`pr-tab-${cur}`} aria-live="polite">
-          <Box className="story" ref={storyRef}>
+        <Grid
+          id="pr-stage" role="tabpanel" aria-labelledby={`pr-tab-${cur}`} aria-live="polite"
+          templateColumns={{ base: 'minmax(0,1fr)', lg: 'minmax(0,1.15fr) minmax(0,1fr)' }}
+          gap={{ base: '22px', lg: '48px' }} alignItems="stretch" minH={{ lg: '440px' }}
+        >
+          <Flex ref={storyRef} direction="column" justify="space-between" gap={{ base: '20px', lg: '26px' }} willChange="opacity, transform, filter">
             <Box>
-              <Box className="src">
-                <Image src={n.logo} alt="" />
-                <Box><Box as="b">{n.media}</Box><Box as="span">{n.date}</Box></Box>
-              </Box>
-              <Text as="h3"><Box as="q">{n.title}</Box></Text>
-              {n.excerpt && <Text className="lead">{n.excerpt}</Text>}
+              <Flex align="center" gap="14px">
+                <Image src={n.logo} alt="" w="48px" h="48px" borderRadius="12px" objectFit="cover" bg="white" />
+                <Box>
+                  <Box as="b" {...label} display="block" fontSize="14px" letterSpacing="0.2em">{n.media}</Box>
+                  <Box as="span" {...label} display="block" mt="4px" fontSize="12px" letterSpacing="0.18em" color={C.gray}>{n.date}</Box>
+                </Box>
+              </Flex>
+              <Text as="h3" mt={{ base: '16px', lg: '24px' }} fontFamily="heading" fontWeight={400} textTransform="uppercase" lineHeight={0.98}
+                fontSize={{ base: '26px', lg: 'clamp(34px, 3.2vw, 52px)' }} sx={{ textWrap: 'balance' }}>
+                <Box as="q" sx={{ quotes: '"“" "”"' }} _before={{ content: 'open-quote', color: C.gold }} _after={{ content: 'close-quote', color: C.gold }}>
+                  {n.title}
+                </Box>
+              </Text>
+              {n.excerpt && (
+                <Text mt={{ base: '12px', lg: '18px' }} maxW="46ch" fontSize={{ base: '16px', lg: '18px' }} lineHeight={1.5} color={C.soft}>
+                  {n.excerpt}
+                </Text>
+              )}
             </Box>
-            <Box as="a" className="go" href={n.url} target="_blank" rel="noopener noreferrer">
-              Leer la nota <FiArrowRight aria-hidden="true" />
-            </Box>
-          </Box>
-          <Box className="pic" ref={picRef}>
-            {n.photo && <Image className="ph" src={n.photo} alt={n.photoAlt || ''} loading="lazy" />}
+            <Flex
+              as="a" href={n.url} target="_blank" rel="noopener noreferrer" data-group
+              {...label} alignSelf="flex-start" display="inline-flex" align="center" gap="12px" p="15px 22px" borderRadius="999px"
+              bg={C.acc} color={C.dark} fontSize="13px" letterSpacing="0.18em"
+              transition={`transform 160ms ${OUT}`}
+              _active={{ transform: 'scale(0.97)' }}
+              _focusVisible={{ outline: '2px solid white', outlineOffset: '3px' }}
+              sx={noMotion}
+            >
+              Leer la nota
+              <Box as={FiArrowRight} aria-hidden="true" transition={`transform 200ms ${OUT}`}
+                sx={{ ...onHover({ _groupHover: { transform: 'translateX(4px)' } }), ...noMotion }} />
+            </Flex>
+          </Flex>
+
+          <Box
+            ref={picRef} position="relative" borderRadius="20px" overflow="hidden" bg={C.card} order={{ base: -1, lg: 0 }}
+            minH={{ lg: '320px' }} aspectRatio={{ base: '4 / 3', lg: 'auto' }} willChange="opacity, transform"
+            _after={{ content: '""', position: 'absolute', inset: 0, background: 'linear-gradient(200deg, transparent 50%, rgba(5,11,20,.7))' }}
+          >
+            {n.photo && (
+              <Image src={n.photo} alt={n.photoAlt || ''} loading="lazy" position="absolute" inset={0} w="100%" h="100%" objectFit="cover" />
+            )}
             {n.club && (
-              <Box as="span" className="badge">{n.crest && <Image src={n.crest} alt="" />}{n.club}</Box>
+              <Flex
+                as="span" {...label} position="absolute" left="18px" bottom="18px" zIndex={2} align="center" gap="10px"
+                p="8px 14px 8px 8px" borderRadius="999px" bg="rgba(5,11,20,.72)" backdropFilter="blur(8px)"
+                fontSize="12px" letterSpacing="0.16em" color="white"
+              >
+                {n.crest && <Image src={n.crest} alt="" w="26px" h="26px" objectFit="contain" />}{n.club}
+              </Flex>
             )}
           </Box>
-        </Box>
+        </Grid>
 
-        <Box className="tabs" role="tablist" aria-label="Notas de prensa" onKeyDown={onKey}>
-          {notes.map((t, i) => (
-            <Box as="button"
-              key={t.url}
-              ref={(el) => (tabRefs.current[i] = el)}
-              id={`pr-tab-${i}`}
-              className={`tab${i < cur ? ' done' : ''}`}
-              role="tab"
-              type="button"
-              aria-selected={i === cur}
-              aria-controls="pr-stage"
-              tabIndex={i === cur ? 0 : -1}
-              onClick={() => pick(i)}
-            >
-              <Box as="span" className="bar"><Box as="i" ref={(el) => (barRefs.current[i] = el)} /></Box>
-              <Text as="small">{String(i + 1).padStart(2, '0')} · <Box as="span" className="full">{t.date}</Box><Box as="span" className="short">{t.date.slice(0, 3)} {t.date.split(/\s+/)[1]}</Box></Text>
-              <Box as="b">{t.media}</Box>
-            </Box>
-          ))}
-        </Box>
+        {/* Pestañas con barra de avance */}
+        <Grid
+          role="tablist" aria-label="Notas de prensa" onKeyDown={onKey}
+          templateColumns={`repeat(${notes.length}, minmax(0,1fr))`} mt={{ base: '28px', lg: '40px' }} borderTop={`1px solid ${C.line}`}
+        >
+          {notes.map((t, i) => {
+            const on = i === cur
+            return (
+              <Box as="button"
+                key={t.url}
+                ref={(el) => (tabRefs.current[i] = el)}
+                id={`pr-tab-${i}`}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                aria-controls="pr-stage"
+                tabIndex={on ? 0 : -1}
+                onClick={() => pick(i)}
+                position="relative" display="block" border={0} bg="none" textAlign="left" cursor="pointer"
+                p={{ base: '14px 10px 12px 0', lg: '18px 20px 16px 0' }}
+                {...(i > 0 && { pl: { base: '10px', lg: '20px' }, borderLeft: `1px solid ${C.line}` })}
+                color={on ? 'white' : C.gray} transition="color 200ms ease"
+                _focusVisible={{ outline: `2px solid ${C.acc}`, outlineOffset: '-2px' }}
+                sx={on ? undefined : onHover({ _hover: { color: '#C9D5E3' } })}
+              >
+                <Box as="span" position="absolute" left={0} right={0} top="-1px" h="2px" overflow="hidden">
+                  <Box as="i" ref={(el) => (barRefs.current[i] = el)} display="block" h="100%" transformOrigin="left"
+                    bg={i < cur ? 'rgba(255,255,255,.18)' : C.gold} transform={i < cur ? 'scaleX(1)' : 'scaleX(0)'} />
+                </Box>
+                <Text as="small" {...label} display="block" fontSize={{ base: '10px', lg: '11px' }} letterSpacing={{ base: '0.14em', lg: '0.22em' }}>
+                  {String(i + 1).padStart(2, '0')} · <Box as="span" display={{ base: 'none', md: 'inline' }}>{t.date}</Box>
+                  <Box as="span" display={{ base: 'inline', md: 'none' }}>{t.date.slice(0, 3)} {t.date.split(/\s+/)[1]}</Box>
+                </Text>
+                <Box as="b" display="block" mt="6px" fontFamily="heading" fontWeight={400} fontSize={{ base: '15px', lg: '22px' }}
+                  lineHeight={1.1} textTransform="uppercase">
+                  {t.media}
+                </Box>
+              </Box>
+            )
+          })}
+        </Grid>
       </Box>
     </Box>
   )
 }
 
 const label = { fontFamily: 'mono', fontWeight: 700, textTransform: 'uppercase' }
-
-const css = {
-  '.mast': {
-    display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px',
-    pb: '18px', borderBottom: '2px solid white', mb: { base: '22px', lg: '34px' },
-  },
-  '.ed': { ...label, textAlign: 'right', fontSize: '11px', letterSpacing: '0.22em', color: C.gray, lineHeight: 1.8, b: { color: C.gold } },
-  '.stage': {
-    display: 'grid', gridTemplateColumns: { base: 'minmax(0,1fr)', lg: 'minmax(0,1.15fr) minmax(0,1fr)' },
-    gap: { base: '22px', lg: '48px' }, alignItems: 'stretch', minH: { lg: '440px' },
-  },
-  '.story': { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: { base: '20px', lg: '26px' }, willChange: 'opacity, transform, filter' },
-  '.src': { display: 'flex', alignItems: 'center', gap: '14px' },
-  '.src img': { w: '48px', h: '48px', borderRadius: '12px', objectFit: 'cover', bg: 'white' },
-  '.src b': { ...label, display: 'block', fontSize: '14px', letterSpacing: '0.2em' },
-  '.src span': { ...label, display: 'block', mt: '4px', fontSize: '12px', letterSpacing: '0.18em', color: C.gray },
-  '.story h3': {
-    mt: { base: '16px', lg: '24px' }, fontFamily: 'heading', fontWeight: 400, textTransform: 'uppercase', lineHeight: 0.98,
-    fontSize: { base: '26px', lg: 'clamp(34px, 3.2vw, 52px)' }, textWrap: 'balance',
-  },
-  '.story h3 q': { quotes: '"“" "”"', '&::before, &::after': { color: C.gold } },
-  '.story .lead': { mt: { base: '12px', lg: '18px' }, maxW: '46ch', fontSize: { base: '16px', lg: '18px' }, lineHeight: 1.5, color: C.soft },
-  '.go': {
-    ...label, alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '12px', p: '15px 22px', borderRadius: '999px',
-    bg: C.acc, color: C.dark, textDecoration: 'none', fontSize: '13px', letterSpacing: '0.18em',
-    transition: `transform 160ms ${OUT}`,
-    svg: { transition: `transform 200ms ${OUT}` },
-    '&:active': { transform: 'scale(0.97)' },
-    '&:focus-visible': { outline: '2px solid white', outlineOffset: '3px' },
-  },
-  '.pic': {
-    position: 'relative', borderRadius: '20px', overflow: 'hidden', bg: C.card, order: { base: -1, lg: 0 },
-    minH: { lg: '320px' }, aspectRatio: { base: '4 / 3', lg: 'auto' }, willChange: 'opacity, transform',
-    '&::after': { content: '""', position: 'absolute', inset: 0, background: 'linear-gradient(200deg, transparent 50%, rgba(5,11,20,.7))' },
-  },
-  '.pic .ph': { position: 'absolute', inset: 0, w: '100%', h: '100%', objectFit: 'cover' },
-  '.badge': {
-    ...label, position: 'absolute', left: '18px', bottom: '18px', zIndex: 2, display: 'flex', alignItems: 'center', gap: '10px',
-    p: '8px 14px 8px 8px', borderRadius: '999px', bg: 'rgba(5,11,20,.72)', backdropFilter: 'blur(8px)',
-    fontSize: '12px', letterSpacing: '0.16em', color: 'white',
-    img: { w: '26px', h: '26px', objectFit: 'contain' },
-  },
-  // Pestañas con barra de avance
-  '.tabs': { display: 'grid', gridTemplateColumns: `repeat(${playerData.press.length}, minmax(0,1fr))`, mt: { base: '28px', lg: '40px' }, borderTop: `1px solid ${C.line}` },
-  '.tab': {
-    position: 'relative', display: 'block', p: { base: '14px 10px 12px 0', lg: '18px 20px 16px 0' }, border: 0, bg: 'none',
-    color: C.gray, textAlign: 'left', cursor: 'pointer', transition: 'color 200ms ease',
-    '&:focus-visible': { outline: `2px solid ${C.acc}`, outlineOffset: '-2px' },
-    '&[aria-selected=true]': { color: 'white' },
-  },
-  '.tab + .tab': { pl: { base: '10px', lg: '20px' }, borderLeft: `1px solid ${C.line}` },
-  '.tab small': { ...label, display: 'block', fontSize: { base: '10px', lg: '11px' }, letterSpacing: { base: '0.14em', lg: '0.22em' } },
-  '.tab b': { display: 'block', mt: '6px', fontFamily: 'heading', fontWeight: 400, fontSize: { base: '15px', lg: '22px' }, lineHeight: 1.1, textTransform: 'uppercase' },
-  '.tab .full': { display: { base: 'none', md: 'inline' } },
-  '.tab .short': { display: { base: 'inline', md: 'none' } },
-  '.tab .bar': { position: 'absolute', left: 0, right: 0, top: '-1px', h: '2px', overflow: 'hidden' },
-  '.tab .bar i': { display: 'block', h: '100%', bg: C.gold, transform: 'scaleX(0)', transformOrigin: 'left' },
-  '.tab.done .bar i': { transform: 'scaleX(1)', bg: 'rgba(255,255,255,.18)' },
-  '@media (hover: hover) and (pointer: fine)': {
-    '.tab:not([aria-selected=true]):hover': { color: '#C9D5E3' },
-    '.go:hover svg': { transform: 'translateX(4px)' },
-  },
-  '@media (prefers-reduced-motion: reduce)': { '.go, .go svg': { transition: 'none' } },
-}
