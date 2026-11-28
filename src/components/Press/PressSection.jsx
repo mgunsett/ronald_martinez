@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Text } from '@chakra-ui/react'
+import { Box, Image, Text } from '@chakra-ui/react'
 import { FiArrowRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 
@@ -120,46 +120,46 @@ export default function PressSection() {
   return (
     <Box as="section" id="prensa" ref={secRef} bg="brand.dark" px={{ base: 5, lg: 10 }} py={{ base: 16, lg: 24 }}>
       <Box maxW="1400px" mx="auto" sx={css}>
-        <div className="mast">
-          <div>
+        <Box className="mast">
+          <Box>
             <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em" textTransform="uppercase" color={C.gold}>
               En los medios
             </Text>
             <Text as="h2" fontFamily="heading" fontSize={{ base: '44px', md: 'clamp(44px, 5.4vw, 84px)' }} lineHeight={0.9} color={C.acc}>
               Prensa
             </Text>
-          </div>
-          <div className="ed">
-            Edición N.º <b>{playerData.number}</b>
+          </Box>
+          <Box className="ed">
+            Edición N.º <Box as="b">{playerData.number}</Box>
             {season && <><br />Temporada {season}</>}
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        <div className="stage" id="pr-stage" role="tabpanel" aria-labelledby={`pr-tab-${cur}`} aria-live="polite">
-          <div className="story" ref={storyRef}>
-            <div>
-              <div className="src">
-                <img src={n.logo} alt="" />
-                <div><b>{n.media}</b><span>{n.date}</span></div>
-              </div>
-              <h3><q>{n.title}</q></h3>
-              {n.excerpt && <p className="lead">{n.excerpt}</p>}
-            </div>
-            <a className="go" href={n.url} target="_blank" rel="noopener noreferrer">
+        <Box className="stage" id="pr-stage" role="tabpanel" aria-labelledby={`pr-tab-${cur}`} aria-live="polite">
+          <Box className="story" ref={storyRef}>
+            <Box>
+              <Box className="src">
+                <Image src={n.logo} alt="" />
+                <Box><Box as="b">{n.media}</Box><Box as="span">{n.date}</Box></Box>
+              </Box>
+              <Text as="h3"><Box as="q">{n.title}</Box></Text>
+              {n.excerpt && <Text className="lead">{n.excerpt}</Text>}
+            </Box>
+            <Box as="a" className="go" href={n.url} target="_blank" rel="noopener noreferrer">
               Leer la nota <FiArrowRight aria-hidden="true" />
-            </a>
-          </div>
-          <div className="pic" ref={picRef}>
-            {n.photo && <img className="ph" src={n.photo} alt={n.photoAlt || ''} loading="lazy" />}
+            </Box>
+          </Box>
+          <Box className="pic" ref={picRef}>
+            {n.photo && <Image className="ph" src={n.photo} alt={n.photoAlt || ''} loading="lazy" />}
             {n.club && (
-              <span className="badge">{n.crest && <img src={n.crest} alt="" />}{n.club}</span>
+              <Box as="span" className="badge">{n.crest && <Image src={n.crest} alt="" />}{n.club}</Box>
             )}
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        <div className="tabs" role="tablist" aria-label="Notas de prensa" onKeyDown={onKey}>
+        <Box className="tabs" role="tablist" aria-label="Notas de prensa" onKeyDown={onKey}>
           {notes.map((t, i) => (
-            <button
+            <Box as="button"
               key={t.url}
               ref={(el) => (tabRefs.current[i] = el)}
               id={`pr-tab-${i}`}
@@ -171,12 +171,12 @@ export default function PressSection() {
               tabIndex={i === cur ? 0 : -1}
               onClick={() => pick(i)}
             >
-              <span className="bar"><i ref={(el) => (barRefs.current[i] = el)} /></span>
-              <small>{String(i + 1).padStart(2, '0')} · <span className="full">{t.date}</span><span className="short">{t.date.slice(0, 3)} {t.date.split(/\s+/)[1]}</span></small>
-              <b>{t.media}</b>
-            </button>
+              <Box as="span" className="bar"><Box as="i" ref={(el) => (barRefs.current[i] = el)} /></Box>
+              <Text as="small">{String(i + 1).padStart(2, '0')} · <Box as="span" className="full">{t.date}</Box><Box as="span" className="short">{t.date.slice(0, 3)} {t.date.split(/\s+/)[1]}</Box></Text>
+              <Box as="b">{t.media}</Box>
+            </Box>
           ))}
-        </div>
+        </Box>
       </Box>
     </Box>
   )

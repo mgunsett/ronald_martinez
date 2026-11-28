@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { Box, Text } from '@chakra-ui/react'
+import { Box, List, ListItem, Text, chakra } from '@chakra-ui/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playerData } from '../../data/playerData'
@@ -82,10 +82,10 @@ export default function StatsDossier() {
 
   return (
     <Box ref={ref} sx={css}>
-      <div className="folio">
-        <span>Dossier N.º <b>{playerData.number}</b></span><i />
-        <span>{seasonTitle(season, 'Temporada 2025 / 2026')}</span>
-      </div>
+      <Box className="folio">
+        <Box as="span">Dossier N.º <Box as="b">{playerData.number}</Box></Box><Box as="i" />
+        <Box as="span">{seasonTitle(season, 'Temporada 2025 / 2026')}</Box>
+      </Box>
       <Box mb={{ base: 7, lg: 10 }}>
         <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em"
           textTransform="uppercase" color={C.B} mb={1}>
@@ -96,65 +96,65 @@ export default function StatsDossier() {
         </Text>
       </Box>
 
-      <div className="body">
-        <div className="feat dz-rv">
-          <div className="lbl">La cifra que lo define</div>
+      <Box className="body">
+        <Box className="feat dz-rv">
+          <Box className="lbl">La cifra que lo define</Box>
           {goles && (
-            <div className="big">
-              <b>{goles.value}</b>
-              <span>{goles.label}<br />en {yearShort}</span>
-            </div>
+            <Box className="big">
+              <Box as="b">{goles.value}</Box>
+              <Box as="span">{goles.label}<br />en {yearShort}</Box>
+            </Box>
           )}
-          <ul>
+          <List>
             {reads.map(([b, t]) => (
-              <li key={t}><b>{b}</b><span>{t}</span></li>
+              <ListItem key={t}><Box as="b">{b}</Box><Box as="span">{t}</Box></ListItem>
             ))}
-          </ul>
-        </div>
+          </List>
+        </Box>
 
-        <div className="tabc dz-rv">
-          <div className="lbl">Tablero</div>
-          <div className="nums">
+        <Box className="tabc dz-rv">
+          <Box className="lbl">Tablero</Box>
+          <Box className="nums">
             {rest.map((s) => (
-              <div key={s.label} className="n"><b>{s.value}</b><small>{s.label}</small></div>
+              <Box key={s.label} className="n"><Box as="b">{s.value}</Box><Text as="small">{s.label}</Text></Box>
             ))}
             {val && (
-              <div className="hl">
-                <small>{val.label}</small>
-                <div className="ring">
-                  <svg viewBox="0 0 120 120" aria-hidden="true">
-                    <circle className="bg" cx="60" cy="60" r="54" />
-                    <circle className="fg dz-ring" cx="60" cy="60" r="54"
+              <Box className="hl">
+                <Text as="small">{val.label}</Text>
+                <Box className="ring">
+                  <chakra.svg viewBox="0 0 120 120" aria-hidden="true">
+                    <chakra.circle className="bg" cx="60" cy="60" r="54" />
+                    <chakra.circle className="fg dz-ring" cx="60" cy="60" r="54"
                       strokeDasharray={RING} strokeDashoffset={RING * (1 - Math.min(V, 10) / 10)} />
-                  </svg>
-                  <b>{val.value}</b>
-                </div>
-              </div>
+                  </chakra.svg>
+                  <Box as="b">{val.value}</Box>
+                </Box>
+              </Box>
             )}
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        <div className="rankc dz-rv">
-          <div className="lbl">Atributos, de mayor a menor</div>
-          <div className="rank">
+        <Box className="rankc dz-rv">
+          <Box className="lbl">Atributos, de mayor a menor</Box>
+          <Box className="rank">
             {attrs.map((a, i) => (
-              <div key={a.label} className={`rk${i ? '' : ' first'}`}>
-                <i>{String(i + 1).padStart(2, '0')}</i>
-                <span>{!i && <em>Su mejor arma</em>}{a.label}</span>
-                <b>{a.value}</b>
-                <u><span className="dz-bar" style={{ width: `${a.value}%` }} /></u>
-              </div>
+              <Box key={a.label} className={`rk${i ? '' : ' first'}`}>
+                <Box as="i">{String(i + 1).padStart(2, '0')}</Box>
+                <Box as="span">{!i && <em>Su mejor arma</em>}{a.label}</Box>
+                <Box as="b">{a.value}</Box>
+                <Box as="u"><Box as="span" className="dz-bar" w={`${a.value}%`} /></Box>
+              </Box>
             ))}
-          </div>
-          <div className="media">Media general <b>{media}</b></div>
-        </div>
-      </div>
+          </Box>
+          <Box className="media">Media general <Box as="b">{media}</Box></Box>
+        </Box>
+      </Box>
 
-      <div className="ficha">
+      <Box className="ficha">
         {ficha.map(([k, v]) => (
-          <div key={k}><small>{k}</small><b>{v}</b></div>
+          <Box key={k}><Text as="small">{k}</Text><Box as="b">{v}</Box></Box>
         ))}
-      </div>
+      </Box>
     </Box>
   )
 }

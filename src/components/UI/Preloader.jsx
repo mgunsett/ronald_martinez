@@ -114,7 +114,7 @@ export default function Preloader({ onReady, onExited }) {
       />
 
       {/* Logo de iniciales — el mismo del Navbar y el Footer */}
-      <Box ref={logoRef} position="relative" style={{ opacity: 0, transform: 'translateY(12px)' }}>
+      <Box ref={logoRef} position="relative" opacity={0} transform="translateY(12px)">
         <Text
           fontFamily="heading"
           fontSize={{ base: '58px', md: '76px' }}
@@ -144,7 +144,8 @@ export default function Preloader({ onReady, onExited }) {
         position="relative"
         w={{ base: '62vw', md: '300px' }}
         maxW="320px"
-        style={{ opacity: 0, transform: 'translateY(12px)' }}
+        opacity={0}
+        transform="translateY(12px)"
       >
         <Box
           h="2px"
@@ -160,7 +161,8 @@ export default function Preloader({ onReady, onExited }) {
             w="full"
             borderRadius="full"
             bgGradient="linear(to-r, brand.brownDark, brand.brown 45%, brand.brownLight)"
-            style={{ transform: 'scaleX(0)', transformOrigin: 'left center' }}
+            transform="scaleX(0)"
+            transformOrigin="left center"
           />
         </Box>
 

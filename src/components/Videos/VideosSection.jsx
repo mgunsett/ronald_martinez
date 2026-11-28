@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Box, Text } from '@chakra-ui/react'
+import { Box, Image, List, ListItem, Text } from '@chakra-ui/react'
 import { FiPlay } from 'react-icons/fi'
 import { FaInstagram } from 'react-icons/fa'
 import { gsap } from 'gsap'
@@ -66,7 +66,7 @@ export default function VideosSection() {
   return (
     <Box as="section" id="videos" ref={ref} bg="brand.dark" px={{ base: 5, lg: 10 }} py={{ base: 16, lg: 24 }} position="relative" zIndex={1}>
       <Box maxW="1400px" mx="auto" sx={css}>
-        <div className="head">
+        <Box className="head">
           <Box className="dv-rv">
             <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em" textTransform="uppercase" color={C.gold}>
               Highlights
@@ -75,15 +75,15 @@ export default function VideosSection() {
               Videos
             </Text>
           </Box>
-          <a className="ig dv-rv" href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram de ${playerData.displayName} (${IG_HANDLE})`}>
-            <FaInstagram aria-hidden="true" /><span>{IG_HANDLE}</span>
-          </a>
-        </div>
+          <Box as="a" className="ig dv-rv" href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram de ${playerData.displayName} (${IG_HANDLE})`}>
+            <FaInstagram aria-hidden="true" /><Box as="span">{IG_HANDLE}</Box>
+          </Box>
+        </Box>
 
-        <article className="main dv-rv">
-          <div className={`player${playing ? ' on' : ''}`}>
+        <Box as="article" className="main dv-rv">
+          <Box className={`player${playing ? ' on' : ''}`}>
             {playing ? (
-              <iframe
+              <Box as="iframe"
                 src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
                 title={video.fullTitle}
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -91,50 +91,50 @@ export default function VideosSection() {
               />
             ) : (
               <>
-                <img src={video.cover} alt={`Portada del video ${video.fullTitle}`} />
+                <Image src={video.cover} alt={`Portada del video ${video.fullTitle}`} />
                 {/* El reproductor recién se carga al tocar play */}
-                <button type="button" className="play" onClick={() => setPlaying(true)} aria-label={`Reproducir ${video.fullTitle}`}>
-                  <span><FiPlay aria-hidden="true" /></span>
-                </button>
-                <span className="dur">YouTube · {video.duration}</span>
+                <Box as="button" type="button" className="play" onClick={() => setPlaying(true)} aria-label={`Reproducir ${video.fullTitle}`}>
+                  <Box as="span"><FiPlay aria-hidden="true" /></Box>
+                </Box>
+                <Box as="span" className="dur">YouTube · {video.duration}</Box>
               </>
             )}
-          </div>
-          <div className="info">
-            <div>
-              <div className="kk">Video principal</div>
-              <h3>Highlights {video.title}</h3>
-              <div className="club">
-                {video.crest && <img src={video.crest} alt="" />}
+          </Box>
+          <Box className="info">
+            <Box>
+              <Box className="kk">Video principal</Box>
+              <Text as="h3">Highlights {video.title}</Text>
+              <Box className="club">
+                {video.crest && <Image src={video.crest} alt="" />}
                 {[video.club, video.league].filter(Boolean).join(' · ')}
-              </div>
-            </div>
+              </Box>
+            </Box>
             {facts.length > 0 && (
-              <div className="facts">
-                {facts.map(([v, l]) => <div key={l}><b>{v}</b><small>{l}</small></div>)}
-              </div>
+              <Box className="facts">
+                {facts.map(([v, l]) => <Box key={l}><Box as="b">{v}</Box><Text as="small">{l}</Text></Box>)}
+              </Box>
             )}
-          </div>
-        </article>
+          </Box>
+        </Box>
 
         {reels.length > 0 && (
           <>
-            <div className="rh dv-rv"><b>Reels de Instagram</b><small>{reels.length} reels</small></div>
-            <ul className="reels" ref={railRef} onScroll={onRailScroll}>
+            <Box className="rh dv-rv"><Box as="b">Reels de Instagram</Box><Text as="small">{reels.length} reels</Text></Box>
+            <List className="reels" ref={railRef} onScroll={onRailScroll}>
               {reels.map((r, i) => (
-                <li key={r.title} className="dv-rv">
-                  <a className="reel" href={r.url || IG_URL} target="_blank" rel="noopener noreferrer" aria-label={`Ver reel: ${r.title}, en Instagram`}>
-                    <img src={r.cover} alt="" loading="lazy" />
-                    <span className="tp"><span>Reel {String(i + 1).padStart(2, '0')}</span><FaInstagram aria-hidden="true" /></span>
-                    <span className="pl"><FiPlay aria-hidden="true" /></span>
-                    <span className="bt"><b>{r.title}</b><small>{r.club}</small></span>
-                  </a>
-                </li>
+                <ListItem key={r.title} className="dv-rv">
+                  <Box as="a" className="reel" href={r.url || IG_URL} target="_blank" rel="noopener noreferrer" aria-label={`Ver reel: ${r.title}, en Instagram`}>
+                    <Image src={r.cover} alt="" loading="lazy" />
+                    <Box as="span" className="tp"><Box as="span">Reel {String(i + 1).padStart(2, '0')}</Box><FaInstagram aria-hidden="true" /></Box>
+                    <Box as="span" className="pl"><FiPlay aria-hidden="true" /></Box>
+                    <Box as="span" className="bt"><Box as="b">{r.title}</Box><Text as="small">{r.club}</Text></Box>
+                  </Box>
+                </ListItem>
               ))}
-            </ul>
-            <div className="dots" aria-hidden="true">
-              {reels.map((r, i) => <i key={r.title} className={i === dot ? 'on' : ''} />)}
-            </div>
+            </List>
+            <Box className="dots" aria-hidden="true">
+              {reels.map((r, i) => <Box as="i" key={r.title} className={i === dot ? 'on' : ''} />)}
+            </Box>
           </>
         )}
       </Box>

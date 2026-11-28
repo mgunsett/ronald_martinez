@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Box, Text } from '@chakra-ui/react'
+import { Box, Image, List, ListItem, Text } from '@chakra-ui/react'
 import { FaInstagram } from 'react-icons/fa'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { gsap } from 'gsap'
@@ -39,42 +39,42 @@ export function ContactSection() {
   return (
     <Box as="section" id="contact" ref={ref} bg="brand.dark" px={{ base: 5, lg: 10 }} py={{ base: 16, lg: 24 }}>
       <Box maxW="1400px" mx="auto" sx={css}>
-        <div className="g">
-          <div className="intro ct-rv">
+        <Box className="g">
+          <Box className="intro ct-rv">
             <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em" textTransform="uppercase" color={C.gold}>
               Hablemos
             </Text>
             <Text as="h2" fontFamily="heading" fontSize={{ base: '44px', md: 'clamp(44px, 5.4vw, 84px)' }} lineHeight={0.9} color={C.acc}>
               Contacto
             </Text>
-            <p className="lead">Para clubes, marcas o prensa: elegí con quién hablar y escribí directo por Instagram.</p>
+            <Text className="lead">Para clubes, marcas o prensa: elegí con quién hablar y escribí directo por Instagram.</Text>
             {tm && (
-              <div className="soc">
-                <a href={tm.url} target="_blank" rel="noopener noreferrer">
-                  {tm.image && <img src={tm.image} alt="" />}Transfermarkt <FiArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
+              <Box className="soc">
+                <Box as="a" href={tm.url} target="_blank" rel="noopener noreferrer">
+                  {tm.image && <Image src={tm.image} alt="" />}Transfermarkt <FiArrowUpRight aria-hidden="true" />
+                </Box>
+              </Box>
             )}
-          </div>
+          </Box>
 
-          <ul>
+          <List>
             {rows.map((r) => (
-              <li key={r.url} className="ct-rv">
-                <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.role}: ${r.name} (${r.handle}), abre Instagram`}>
-                  <span className={`lg${r.isIg ? ' ig' : ''}`}>
-                    {r.isIg ? <FaInstagram aria-hidden="true" /> : r.image ? <img src={r.image} alt="" /> : null}
-                  </span>
-                  <div>
-                    <div className="r">{r.role}</div>
-                    <h3>{r.name}</h3>
-                    <div className="f">{[r.handle, r.for].filter(Boolean).join(' · ')}</div>
-                  </div>
-                  <span className="cta"><span>Escribir</span><i aria-hidden="true"><FiArrowUpRight /></i></span>
-                </a>
-              </li>
+              <ListItem key={r.url} className="ct-rv">
+                <Box as="a" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.role}: ${r.name} (${r.handle}), abre Instagram`}>
+                  <Box as="span" className={`lg${r.isIg ? ' ig' : ''}`}>
+                    {r.isIg ? <FaInstagram aria-hidden="true" /> : r.image ? <Image src={r.image} alt="" /> : null}
+                  </Box>
+                  <Box>
+                    <Box className="r">{r.role}</Box>
+                    <Text as="h3">{r.name}</Text>
+                    <Box className="f">{[r.handle, r.for].filter(Boolean).join(' · ')}</Box>
+                  </Box>
+                  <Box as="span" className="cta"><Box as="span">Escribir</Box><Box as="i" aria-hidden="true"><FiArrowUpRight /></Box></Box>
+                </Box>
+              </ListItem>
             ))}
-          </ul>
-        </div>
+          </List>
+        </Box>
       </Box>
     </Box>
   )

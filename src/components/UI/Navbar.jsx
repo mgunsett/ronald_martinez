@@ -159,7 +159,7 @@ export default function Navbar() {
         px={{ base: 5, lg: 12 }}
         py={{ base: 3, lg: '18px' }}
         color="white"
-        style={{ opacity: 0 }}
+        opacity={0}
         sx={{ mixBlendMode: 'difference' }}
       >
         <Link href="#hero" onClick={(e) => go(e, '#hero')} aria-label={`Inicio · ${playerData.displayName}`}
@@ -227,7 +227,7 @@ export default function Navbar() {
                 color={C.ink} fontFamily="heading" textTransform="uppercase" lineHeight={1}
                 fontSize={{ base: '10.5vw', lg: 'clamp(44px, 5vw, 88px)' }} _hover={{ textDecoration: 'none' }}
                 _focusVisible={{ outline: '2px solid', outlineColor: C.gold, outlineOffset: '2px' }}
-                style={{ '--d': `${0.35 + i * 0.06}s` }}>
+                sx={{ '--d': `${0.35 + i * 0.06}s` }}>
                 <Text as="small" className="ix-num" fontFamily="mono" fontSize="13px" letterSpacing="0.16em" color={C.gold}
                   fontWeight="600" w="28px" flexShrink={0}>
                   {String(i + 1).padStart(2, '0')}

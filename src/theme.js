@@ -25,6 +25,8 @@ const theme = extendTheme({
         color: 'white',
         overflowX: 'hidden',
       },
+      // Los titulares van en mayúsculas, como en los diseños
+      'h1, h2, h3': { textTransform: 'uppercase' },
       '::-webkit-scrollbar': { width: '4px' },
       '::-webkit-scrollbar-track': { bg: '#050B14' },
       '::-webkit-scrollbar-thumb': { bg: '#1E5FA8', borderRadius: '2px' },
