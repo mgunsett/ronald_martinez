@@ -4,19 +4,6 @@ import { gsap } from 'gsap'
 import { playerData } from '../../data/playerData'
 import { useLoading } from '../../context/LoadingContext'
 
-// ─── Navbar "Índice a pantalla completa" (comparador: Navbar C5) ─────
-// Barra mínima (iniciales + dorsal, Contacto y MENÚ) con mix-blend
-// difference, así se lee sobre fondos claros y oscuros. El menú abre a
-// pantalla completa: links gigantes numerados con la sección activa en
-// contorno, contactos abajo y la foto a la derecha (arriba en mobile).
-//
-// Transiciones (CSS): cada regla del estado cerrado define cómo SALE y
-// cada regla `.is-open` define cómo ENTRA.
-//   Abrir (~1 s): el fondo baja como persiana → la foto sube desde abajo
-//   con un zoom suave → links en cascada → contactos y nombre.
-//   Cerrar (~0,7 s): links suben y se van → la foto se cierra hacia
-//   arriba → el fondo sube. `.is-closing` dura lo que la salida.
-
 const C = {
   ink: '#123E7A',   // links y textos del menú
   gold: '#C9972E',  // números, hover y etiquetas
@@ -104,6 +91,15 @@ export default function Navbar() {
   const barRef = useRef(null)
   const closeTimer = useRef(null)
   const { isReady } = useLoading()
+  const [scrolled, setScrolled] = useState(false)
+
+  // Activa el fondo con blur apenas se deja el tope de la página
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // La barra entra recién cuando el loader terminó
   useEffect(() => {
@@ -146,6 +142,22 @@ export default function Navbar() {
 
   return (
     <Box className={`${open ? 'is-open' : ''} ${closing ? 'is-closing' : ''}`} sx={overlayCss}>
+      {/* Fondo con blur: capa aparte porque el header usa mix-blend-mode (anula el backdrop-filter) */}
+      <Box
+        aria-hidden="true"
+        position="fixed"
+        top={0}
+        left={0}
+        right={0}
+        h={{ base: '68px', lg: '80px' }}
+        zIndex={998}
+        pointerEvents="none"
+        bg="rgba(5,11,20,0.28)"
+        borderBottom="1px solid rgba(255,255,255,0.08)"
+        opacity={scrolled && isReady && !open ? 1 : 0}
+        transition={`opacity .4s ${EASE}`}
+        sx={{ backdropFilter: 'blur(14px) saturate(140%)', WebkitBackdropFilter: 'blur(14px) saturate(140%)' }}
+      />
       <Flex
         ref={barRef}
         as="header"
@@ -240,15 +252,7 @@ export default function Navbar() {
             )
           })}
 
-          <Flex className="ix-ct" mt={{ base: '22px', lg: '34px' }} wrap="wrap" gap="10px 28px">
-            {contacts.map((c) => (
-              <Box key={c.url}>
-                <Text fontFamily="mono" fontSize="10px" letterSpacing="0.24em" textTransform="uppercase" color={C.gray} mb="2px">{c.role}</Text>
-                <Link href={c.url} isExternal tabIndex={open ? 0 : -1} fontFamily="mono" fontSize="15px" fontWeight="700"
-                  letterSpacing="0.06em" color={C.ink}>{c.name}</Link>
-              </Box>
-            ))}
-          </Flex>
+         
         </Flex>
 
         <Box position="relative" overflow="hidden" bg={C.bg} order={{ base: -1, lg: 0 }}
@@ -263,10 +267,8 @@ export default function Navbar() {
           <Flex className="ix-cap" position="absolute" left={{ base: 5, lg: 8 }} right={{ base: 5, lg: 8 }} bottom={{ base: 4, lg: '30px' }}
             zIndex={2} color="white" align="flex-end" justify="space-between">
             <Box>
-              <Text fontFamily="mono" fontSize="12px" letterSpacing="0.24em" textTransform="uppercase" opacity={0.8}>
-                {playerData.position} · #{playerData.number}
-              </Text>
-              <Text fontFamily="heading" textTransform="uppercase" lineHeight={0.9} fontSize={{ base: '40px', lg: '68px' }}>
+              
+              <Text fontFamily="heading" textTransform="uppercase" lineHeight={0.9} fontSize={{ base: '40px', lg: '48px' }}>
                 {playerData.name}<br />{playerData.fullName}
               </Text>
             </Box>

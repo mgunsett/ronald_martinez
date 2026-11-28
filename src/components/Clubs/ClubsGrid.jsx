@@ -110,9 +110,9 @@ function ClubTile({ club, index, goals, apps }) {
           {club.country}
         </Text>
         {goals != null && (
-          <Flex align="baseline" gap="10px" mt={{ base: 3, md: 4 }} pt={{ base: 3, md: 4 }} borderTop="1px solid"
+          <Flex align="flex-end" gap="10px" mt={{ base: 3, md: 4 }} pt={{ base: 3, md: 4 }} borderTop="1px solid"
             borderColor={isCur ? 'rgba(5,11,20,0.25)' : LINE}>
-            <Text fontFamily="heading" fontSize={{ base: '34px', md: '46px' }} lineHeight={0.9} color={isCur ? BG : GOLD}
+            <Text fontFamily="heading" fontSize={{ base: '34px', md: '46px' }} lineHeight={0.9} color={GOLD}
               sx={{ fontVariantNumeric: 'tabular-nums' }}>
               {goals}
             </Text>

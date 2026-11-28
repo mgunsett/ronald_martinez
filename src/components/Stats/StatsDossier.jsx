@@ -103,7 +103,6 @@ export default function StatsDossier() {
       >
         {/* Portada: la cifra que lo define y las lecturas */}
         <Box className="dz-rv" {...col} pl={0}>
-          <Box {...lbl}>La cifra que lo define</Box>
           {goles && (
             <Flex align="flex-end" gap="14px" mt="14px">
               <Box as="b" {...heading} lineHeight={0.8} color={C.B}
