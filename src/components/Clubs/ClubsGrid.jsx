@@ -3,16 +3,20 @@ import { Box, Grid, Flex, Text, Image } from '@chakra-ui/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playerData } from '../../data/playerData'
+import useClubStats from '../../hooks/useClubStats'
 
 gsap.registerPlugin(ScrollTrigger)
 
 // Clubes "Grilla de escudos": una baldosa por club con el escudo completo en
 // gris de fondo, el club actual en el acento y una baldosa de resumen al final.
+// Cada baldosa destaca los goles en ese club (de la API si el panel los carga,
+// si no de playerData).
 
 // Paleta de Ronaldo en oscuro: fondo, panel, acento azul, dorado y líneas.
 const BG = '#050B14'
 const PANEL = '#0B1626'
 const ACC = '#4D93D6'
+const GOLD = '#D4A84B'
 const LINE = 'rgba(77,147,214,0.25)'
 
 // Vínculo corto para la etiqueta de arriba; cualquier otra nota va como línea aparte.
@@ -25,7 +29,7 @@ function linkLabel(club, i) {
 }
 const extraNote = (club) => (/préstamo|debut/i.test(club.info || '') ? '' : (club.info || '').trim())
 
-function ClubTile({ club, index }) {
+function ClubTile({ club, index, goals, apps }) {
   const isCur = index === 0
   const label = linkLabel(club, index)
   const note = extraNote(club)
@@ -105,6 +109,20 @@ function ClubTile({ club, index }) {
         <Text mt="6px" fontSize="11px" letterSpacing="0.2em" textTransform="uppercase" color={isCur ? BG : 'brand.gray'}>
           {club.country}
         </Text>
+        {goals != null && (
+          <Flex align="baseline" gap="10px" mt={{ base: 3, md: 4 }} pt={{ base: 3, md: 4 }} borderTop="1px solid"
+            borderColor={isCur ? 'rgba(5,11,20,0.25)' : LINE}>
+            <Text fontFamily="heading" fontSize={{ base: '34px', md: '46px' }} lineHeight={0.9} color={isCur ? BG : GOLD}
+              sx={{ fontVariantNumeric: 'tabular-nums' }}>
+              {goals}
+            </Text>
+            <Text fontSize={{ base: '10px', md: '11px' }} fontWeight="bold" letterSpacing="0.16em" textTransform="uppercase"
+              lineHeight={1.4} color={isCur ? BG : 'brand.gray'}>
+              {goals === 1 ? 'Gol' : 'Goles'}
+              {apps != null && <Box as="span" display="block" fontWeight="normal">{apps} {apps === 1 ? 'partido' : 'partidos'}</Box>}
+            </Text>
+          </Flex>
+        )}
         {club.titles?.map((t) => (
           <Text key={t} mt="10px" fontSize="12px" color={isCur ? BG : ACC}>★ {t}</Text>
         ))}
@@ -118,11 +136,17 @@ function ClubTile({ club, index }) {
 
 export function ClubsGrid() {
   const wrapRef = useRef(null)
-  const clubs = playerData.clubs
+  const live = useClubStats()
+  const clubs = playerData.clubs.map((c) => {
+    const api = live?.[c.name]
+    return { ...c, goals: api?.goles ?? c.goals, apps: api?.partidos ?? c.apps }
+  })
+  const goalsTotal = clubs.reduce((a, c) => a + (c.goals || 0), 0)
   const countries = new Set(clubs.map((c) => c.country)).size
   const titles = clubs.reduce((a, c) => a + (c.titles?.length || 0), 0)
 
   const summary = [
+    goalsTotal ? { n: goalsTotal, label: 'Goles', gold: true } : null,
     { n: clubs.length, label: clubs.length === 1 ? 'Club' : 'Clubes' },
     { n: countries, label: countries === 1 ? 'País' : 'Países' },
     titles ? { n: titles, label: titles === 1 ? 'Título' : 'Títulos' } : null,
@@ -166,7 +190,7 @@ export function ClubsGrid() {
         border="1px solid"
         borderColor={LINE}
       >
-        {clubs.map((club, i) => <ClubTile key={club.name} club={club} index={i} />)}
+        {clubs.map((club, i) => <ClubTile key={club.name} club={club} index={i} goals={club.goals} apps={club.apps} />)}
 
         <Grid
           data-tile
@@ -179,7 +203,7 @@ export function ClubsGrid() {
         >
           {summary.map((s) => (
             <Flex key={s.label} align="baseline" gap={3}>
-              <Text fontFamily="heading" fontWeight={400} fontSize={{ base: '46px', md: '64px' }} lineHeight={0.9} color={ACC} minW={{ base: '44px', md: '60px' }}>
+              <Text fontFamily="heading" fontWeight={400} fontSize={{ base: '46px', md: '64px' }} lineHeight={0.9} color={s.gold ? GOLD : ACC} minW={{ base: '44px', md: '60px' }} whiteSpace="nowrap">
                 {s.n}
               </Text>
               <Text fontSize="11px" letterSpacing="0.2em" textTransform="uppercase" color="#D6E0EC">{s.label}</Text>

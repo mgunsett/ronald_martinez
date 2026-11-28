@@ -91,6 +91,8 @@ export const playerData = {
     { label: 'Valoración', value: 8.9 },
   ],
 
+  // goals y apps: goles y partidos en cada club (FotMob, nov 2026; Cerro suma sus
+  // tres etapas). Si el panel carga players/{slug}/stats/clubs, manda ese dato.
   clubs: [
     {
       name:    'Vélez Sarsfield',
@@ -99,6 +101,8 @@ export const playerData = {
       logo:    velez,
       titles:  [],
       info:    '',
+      goals:   9,
+      apps:    10,
     },
     {
       name:    'Talleres',
@@ -107,6 +111,8 @@ export const playerData = {
       logo:    escudoTalleres,
       titles:  [],
       info:    '',
+      goals:   4,
+      apps:    24,
     },
     {
       name:    'Selección Paraguay',
@@ -115,6 +121,8 @@ export const playerData = {
       logo:    escudoParaguay,
       titles:  [],
       info:    '',
+      goals:   0,
+      apps:    4,
     },
     {
       name:    'Platense',
@@ -123,6 +131,8 @@ export const playerData = {
       logo:    escudoPlatense,
       titles:  ['Torneo Apertura 2025'],
       info:    'Goleador del Torneo',
+      goals:   22,
+      apps:    114,
     },
     {
       name:    'Resistencia SC',
@@ -131,6 +141,8 @@ export const playerData = {
       logo:    escudoResistencia,
       titles:  [],
       info:    '',
+      goals:   13,
+      apps:    40,
     },
     {
       name:    'The Strongest',
@@ -139,6 +151,8 @@ export const playerData = {
       logo:    escudoStrongest,
       titles:  [],
       info:    'Préstamo',
+      goals:   3,
+      apps:    16,
     },
     {
       name:    'Central Norte',
@@ -147,6 +161,8 @@ export const playerData = {
       logo:    escudoCentralNorte,
       titles:  ['Torneo Regional Federal 2019'],
       info:    'Préstamo',
+      goals:   5,
+      apps:    12,
     },
     {
       name:    'Capiatá',
@@ -155,6 +171,8 @@ export const playerData = {
       logo:    escudoCapiata,
       titles:  [],
       info:    'Préstamo',
+      goals:   3,
+      apps:    7,
     },
     {
       name:    'Cerro Porteño',
@@ -163,6 +181,8 @@ export const playerData = {
       logo:    escudoCerro,
       titles:  ['Torneo Apertura 2015', 'Torneo Clausura 2017', 'Torneo Apertura 2020'],
       info:    'Debut profesional',
+      goals:   4,
+      apps:    15,
     },
   ],
 
