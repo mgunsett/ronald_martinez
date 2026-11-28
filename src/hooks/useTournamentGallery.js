@@ -3,19 +3,7 @@ import { collection, getDocs } from 'firebase/firestore'
 import { db, isFirebaseConfigured, PLAYER_SLUG } from '../lib/firebase'
 import { tournaments as fallbackTournaments } from '../data/galleryTournaments'
 
-/**
- * Galería por secciones. Mismo patrón que useMatches:
- *  - Arranca siempre con src/data/galleryTournaments.js (render instantáneo).
- *  - Con Firebase lee players/{PLAYER_SLUG}/galleries y, si hay datos,
- *    reemplaza a los estáticos. Si la colección no existe, no cambia nada.
- *
- * Shape de cada doc (para cuando migres):
- *  {
- *    name: 'Partidos', order: 1,
- *    coverId: 'img3',                      // opcional, por defecto la primera
- *    photos: [{ id, src, alt, caption }]   // src = downloadURL de Storage
- *  }
- */
+
 function normalize(list) {
   return [...list]
     .filter((t) => Array.isArray(t.photos) && t.photos.length > 0)

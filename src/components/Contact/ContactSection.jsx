@@ -22,7 +22,7 @@ export function ContactSection() {
 
   const rows = [
     ...playerData.contact.map((c) => ({ role: c.title, name: c.label, handle: c.handle, url: c.url, for: c.for, image: c.image })),
-    ig && { role: `Directo con ${first}`, name: 'Instagram personal', handle: ig.handle, url: ig.url, for: 'Saludos, prensa y colaboraciones', isIg: true },
+    ig && { role: `${playerData.displayName}`, name: 'Instagram', handle: ig.handle, url: ig.url, for: 'Saludos, prensa y colaboraciones', isIg: true },
   ].filter(Boolean)
 
   useEffect(() => {
@@ -51,9 +51,7 @@ export function ContactSection() {
           <Text as="h2" fontFamily="heading" fontSize={{ base: '44px', md: 'clamp(44px, 5.4vw, 84px)' }} lineHeight={0.9} color={C.acc}>
             Contacto
           </Text>
-          <Text mt="20px" fontSize={{ base: '16px', lg: '18px' }} lineHeight={1.55} color={C.soft} maxW="34ch">
-            Para clubes, marcas o prensa: elegí con quién hablar y escribí directo por Instagram.
-          </Text>
+          
           {tm && (
             <Flex gap="10px" mt="28px" wrap="wrap">
               <Flex
@@ -96,11 +94,11 @@ export function ContactSection() {
                     textTransform="uppercase" lineHeight={1}>
                     {r.name}
                   </Text>
-                  <Box mt="6px" fontSize="14px" color={C.gray}>{[r.handle, r.for].filter(Boolean).join(' · ')}</Box>
+                  <Box mt="6px" fontSize="14px" color={C.gray}>{[r.handle].filter(Boolean).join(' · ')}</Box>
                 </Box>
                 <Flex as="span" {...label} gridColumn={{ base: '2', md: 'auto' }} align="center" gap="10px" fontSize="13px"
                   letterSpacing="0.16em" color={C.acc} whiteSpace="nowrap">
-                  <Box as="span">Escribir</Box>
+                 
                   <Box
                     as="i" aria-hidden="true" fontStyle="normal" w="44px" h="44px" borderRadius="50%" border={`1.5px solid ${C.acc}`}
                     display="grid" placeItems="center" fontSize="18px"

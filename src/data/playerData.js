@@ -29,11 +29,11 @@ import image8 from '@assets/gallery/image8.webp'
 import image9 from '@assets/gallery/image9.webp'
 import image10 from '@assets/gallery/image10.webp'
 //Video
-import photoGraph from '@assets/perfil_video.webp'
+import photoGraph from '@assets/gallery/velez/velez6.webp'
 // Reels de Instagram (de ejemplo hasta tener los links): portadas de la galería
-import reel1 from '@assets/gallery/velez/velez7.webp'
-import reel2 from '@assets/gallery/velez/velez8.webp'
-import reel3 from '@assets/gallery/seleccion/paraguay7.webp'
+import reel1 from '@assets/gallery/velez/velez1.webp'
+import reel2 from '@assets/gallery/velez/velez4.webp'
+import reel3 from '@assets/gallery/equipos/platense7.webp'
 import pressPlatense from '@assets/gallery/equipos/platense1.webp'
 import pressTalleres from '@assets/gallery/equipos/talleres2.webp'
 import pressSeleccion from '@assets/gallery/seleccion/paraguay3.webp'
@@ -189,8 +189,8 @@ export const playerData = {
   videos: [
     {
       id: 'v1',
-      title: 'Platense 2025',
-      fullTitle: 'Ronaldo Martinez | Platense 2025 [Highlights]',
+      title: 'Goles 2026',
+      fullTitle: 'Ronaldo Martinez | Platense 2026 [Highlights]',
       youtubeId: 'HCs1s_BT7uk',
       duration: '4:01',
       season: 'Temporada',
@@ -199,16 +199,18 @@ export const playerData = {
       cover: photoGraph,
       category: 'Highlights',
       club: 'Platense',
-      crest: escudoPlatense,
+      crests: [
+        { src: escudoPlatense, name: 'Platense' },
+        { src: escudoTalleres, name: 'Talleres' },
+        { src: velez, name: 'Vélez Sarsfield' },
+      ],
     },
   ],
 
-  // Reels de Instagram debajo del video principal. Con "url" vacío abren el perfil.
-  // Son de ejemplo: reemplazar título, club, portada y url por los reels reales.
   reels: [
-    { title: 'Gol ante Racing',  club: 'Vélez Sarsfield',    cover: reel1, url: '' },
-    { title: 'Día de partido',   club: 'Vélez Sarsfield',    cover: reel2, url: '' },
-    { title: 'Con la Albirroja', club: 'Selección Paraguay', cover: reel3, url: '' },
+    { title: 'Goles ',  club: 'Vélez Sarsfield',    cover: reel1, url: 'https://www.instagram.com/p/DgGZr9yv4Dn/' },
+    { title: '+Goles',   club: 'Vélez Sarsfield',    cover: reel2, url: 'https://www.instagram.com/p/De-ghRFNzhp/' },
+    { title: "Goleador '25", club: 'Platense', cover: reel3, url: 'https://www.instagram.com/p/DSFkudOERB6/' },
   ],
 
   press: [

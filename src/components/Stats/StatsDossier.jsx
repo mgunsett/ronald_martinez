@@ -42,13 +42,12 @@ export default function StatsDossier() {
   const G = num(goles?.value)
   const PJ = num(by(/^partidos$/)?.value)
   const T = num(by(/^tiros al arco$/)?.value)
-  const MIN = num(by(/^minutos$/)?.value)
   const A = num(by(/^asistencias$/)?.value)
   const V = num(val?.value)
 
   // Lecturas que salen de cruzar los números; si falta un dato, no se muestra.
   const reads = [
-    MIN && G && [`${Math.round(MIN / G)}'`, 'minutos en cancha por cada gol'],
+    PJ && G && A && [((G + A) / PJ).toFixed(2).replace('.', ','), 'goles + asistencias por partido'],
     PJ && G && [(G / PJ).toFixed(2).replace('.', ','), 'goles por partido jugado'],
     T && G && [`${Math.round((G / T) * 100)}%`, 'de sus tiros al arco terminan en gol'],
     G && A && [G + A, 'goles y asistencias en total'],
@@ -82,15 +81,10 @@ export default function StatsDossier() {
 
   return (
     <Box ref={ref}>
-      <Box {...lbl} display="flex" gap="18px" alignItems="center" mb="14px">
-        <Box as="span">Dossier N.º <Box as="b" color={C.B}>{playerData.number}</Box></Box>
-        <Box as="i" flex={1} h="1px" bg={C.line} />
-        <Box as="span">{seasonTitle(season, 'Temporada 2025 / 2026')}</Box>
-      </Box>
       <Box mb={{ base: 7, lg: 10 }}>
         <Text fontFamily="mono" fontSize="11px" fontWeight={700} letterSpacing="0.24em"
           textTransform="uppercase" color={C.B} mb={1}>
-          Informe de la temporada
+          Temporada 2026
         </Text>
         <Text as="h2" fontFamily="heading" fontSize={{ base: '44px', md: 'clamp(44px, 5.4vw, 84px)' }} lineHeight={0.9} color={C.A}>
           Estadísticas
@@ -111,7 +105,7 @@ export default function StatsDossier() {
               </Box>
               <Box as="span" fontFamily="mono" fontSize="15px" fontWeight={700} letterSpacing="0.18em"
                 textTransform="uppercase" color={C.T} pb="12px" lineHeight={1.3}>
-                {goles.label}<br />en {yearShort}
+                {goles.label}
               </Box>
             </Flex>
           )}
@@ -167,7 +161,7 @@ export default function StatsDossier() {
           gridColumn={{ md: '1 / -1', xl: 'auto' }}
           borderLeft={{ base: 0, xl: `1px solid ${C.line}` }}
           borderTop={{ base: `1px solid ${C.line}`, xl: 0 }}>
-          <Box {...lbl}>Atributos, de mayor a menor</Box>
+          <Box {...lbl}>Atributos</Box>
           <Box mt="14px">
             {attrs.map((a, i) => {
               const first = i === 0
@@ -178,12 +172,7 @@ export default function StatsDossier() {
                     {String(i + 1).padStart(2, '0')}
                   </Box>
                   <Box as="span" gridArea="l" fontSize={first ? '19px' : '16px'} fontWeight={first ? 700 : 500} color={C.T}>
-                    {first && (
-                      <Text as="span" display="block" fontFamily="mono" fontSize="11px" fontWeight={700}
-                        letterSpacing="0.2em" textTransform="uppercase" color={C.B} mb="2px">
-                        Su mejor arma
-                      </Text>
-                    )}
+                    
                     {a.label}
                   </Box>
                   <Box as="b" gridArea="v" justifySelf="end" {...heading} fontSize={first ? '40px' : '30px'}

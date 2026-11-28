@@ -8,7 +8,7 @@ export default function StatsSection() {
       as="section"
       id="estadisticas"
       bg="#050B14"
-      pt={{ base: 16, lg: 20 }}
+      pt={{ base: 16, lg: 40 }}
       pb={{ base: 16, lg: 20 }}
       px={{ base: 5, lg: 10 }}
       borderTopLeftRadius={{ base: '14px', lg: '22px' }}

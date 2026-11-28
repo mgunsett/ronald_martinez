@@ -65,8 +65,8 @@ export default function Footer() {
     <Box ref={ref} as="footer" bg={BG} px={{ base: 5, md: 12, lg: 20 }} pt={{ base: 11, md: 14 }} overflow="hidden" position="relative">
       <Flex justify="space-between" align={{ base: 'flex-start', md: 'center' }} direction={{ base: 'column', md: 'row' }} gap={6}>
         <Flex align="center" gap={{ base: 4, md: 5 }}>
-          <Image src={playerData.logoCurrentClub} alt={`Escudo de ${playerData.currentClub}`} boxSize={{ base: '52px', md: '68px' }} objectFit="contain" />
-          <Text fontFamily="heading" fontSize={{ base: '30px', md: 'clamp(30px, 3vw, 46px)' }} lineHeight={0.95} textTransform="uppercase">
+          <Image src={playerData.logoCurrentClub} alt={`Escudo de ${playerData.currentClub}`} boxSize={{ base: '52px', md: '58px' }} objectFit="contain" />
+          <Text fontFamily="heading" fontSize={{ base: '30px', md: 'clamp(30px, 3vw, 26px)' }} lineHeight={0.95} textTransform="uppercase">
             {playerData.position}
             <Box as="span" display="block" color={ACC}>{playerData.currentClub}</Box>
           </Text>

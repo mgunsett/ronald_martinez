@@ -48,6 +48,29 @@ function scrollTo(href) {
   else target.scrollIntoView({ behavior: 'smooth' })
 }
 
+// Escudo del equipo; si no hay escudo cargado, cae a la abreviatura.
+function Crest({ team }) {
+  if (team?.shield) {
+    return (
+      <Image src={team.shield} alt={team.name} title={team.name} boxSize={{ base: 6, lg: 7 }}
+        objectFit="contain" flexShrink={0} />
+    )
+  }
+  return <Text as="span">{code(team?.name)}</Text>
+}
+
+function MatchTeams({ match, showScore }) {
+  return (
+    <Flex align="center" gap={{ base: 2, lg: 3 }} fontFamily="heading" fontSize={{ base: '20px', lg: '24px' }}
+      lineHeight={1} color="white" letterSpacing="0.06em" sx={{ fontVariantNumeric: 'tabular-nums' }}
+      whiteSpace="nowrap" minH={{ base: 6, lg: 7 }}>
+      <Crest team={match.home} />
+      <Text as="span">{showScore ? `${match.homeScore}–${match.awayScore}` : 'vs'}</Text>
+      <Crest team={match.away} />
+    </Flex>
+  )
+}
+
 function MatchCell({ label, accent, title, meta }) {
   return (
     <Box px={{ base: 3, lg: '18px' }} py={{ base: '10px', lg: '14px' }} minW={0}>
@@ -55,10 +78,7 @@ function MatchCell({ label, accent, title, meta }) {
         color={accent ? 'brand.amber' : 'brand.gray'} mb="4px">
         {label}
       </Text>
-      <Text fontFamily="heading" fontSize={{ base: '20px', lg: '24px' }} lineHeight={1} color="white"
-        letterSpacing="0.06em" sx={{ fontVariantNumeric: 'tabular-nums' }} noOfLines={1}>
-        {title}
-      </Text>
+      {title}
       <Text mt="4px" fontFamily="mono" fontSize="11px" color="brand.gray" letterSpacing="0.1em" textTransform="uppercase" noOfLines={1}>
         {meta}
       </Text>
@@ -91,9 +111,7 @@ function MatchCard({ last, next }) {
       {last && (
         <MatchCell
           label="Último"
-          title={played
-            ? `${code(last.home.name)} ${last.homeScore}–${last.awayScore} ${code(last.away.name)}`
-            : `${code(last.home.name)} vs ${code(last.away.name)}`}
+          title={<MatchTeams match={last} showScore={played} />}
           meta={last.date}
         />
       )}
@@ -102,7 +120,7 @@ function MatchCard({ last, next }) {
           <MatchCell
             label="Próximo"
             accent
-            title={`${code(next.home.name)} vs ${code(next.away.name)}`}
+            title={<MatchTeams match={next} />}
             meta={[next.date, next.stadium].filter(Boolean).join(' · ')}
           />
         </Box>

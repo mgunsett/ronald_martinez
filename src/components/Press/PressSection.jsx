@@ -130,10 +130,7 @@ export default function PressSection() {
               Prensa
             </Text>
           </Box>
-          <Box {...label} textAlign="right" fontSize="11px" letterSpacing="0.22em" color={C.gray} lineHeight={1.8}>
-            Edición N.º <Box as="b" color={C.gold}>{playerData.number}</Box>
-            {season && <><br />Temporada {season}</>}
-          </Box>
+          
         </Flex>
 
         <Grid

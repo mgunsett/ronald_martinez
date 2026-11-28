@@ -8,6 +8,7 @@ import { playerData } from '../../data/playerData'
 import useSeasonStats from '../../hooks/useSeasonStats'
 import { seasonTiles } from '../../lib/seasonTiles'
 import { EASE_OUT as out, noMotion, onHover } from '../../styles/interaction'
+import { ReelModal } from './ReelModal'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,6 +28,7 @@ export default function VideosSection() {
   const season = useSeasonStats()
   const [playing, setPlaying] = useState(false)
   const [dot, setDot] = useState(0)
+  const [reel, setReel] = useState(null)
   const ref = useRef(null)
   const railRef = useRef(null)
 
@@ -141,15 +143,18 @@ export default function VideosSection() {
           </Box>
           <Flex direction="column" justify="space-between" gap={{ base: '20px', lg: '26px' }} p={{ base: '24px 22px', lg: '34px 34px 30px' }}>
             <Box>
-              <Box {...label} fontSize="11px" letterSpacing="0.24em" color={C.gold}>Video principal</Box>
+              <Box {...label} fontSize="11px" letterSpacing="0.24em" color={C.gold}>Video</Box>
               <Text as="h3" mt="12px" fontFamily="heading" fontWeight={400} fontSize={{ base: '40px', lg: 'clamp(40px, 3.6vw, 60px)' }}
                 lineHeight={0.92} textTransform="uppercase">
                 Highlights {video.title}
               </Text>
-              <Flex {...label} align="center" gap="12px" mt="16px" fontSize="14px" letterSpacing="0.12em" color={C.soft}>
-                {video.crest && <Image src={video.crest} alt="" w="34px" h="34px" objectFit="contain" />}
-                {[video.club, video.league].filter(Boolean).join(' · ')}
-              </Flex>
+              {video.crests?.length > 0 && (
+                <Flex align="center" gap={4} mt={4}>
+                  {video.crests.map((c) => (
+                    <Image key={c.name} src={c.src} alt={c.name} title={c.name} boxSize={9} objectFit="contain" />
+                  ))}
+                </Flex>
+              )}
             </Box>
             {facts.length > 0 && (
               <Grid templateColumns="1fr 1fr" borderTop={`1px solid ${C.line}`}>
@@ -167,7 +172,7 @@ export default function VideosSection() {
         {reels.length > 0 && (
           <>
             <Flex className="dv-rv" justify="space-between" align="baseline" mt={{ base: '34px', lg: '46px' }} mb={{ base: '14px', lg: '18px' }}>
-              <Box as="b" {...label} fontSize="14px" letterSpacing="0.22em">Reels de Instagram</Box>
+              <Box as="b" {...label} fontSize="14px" letterSpacing="0.22em">Instagram</Box>
               <Text as="small" {...label} fontSize="12px" letterSpacing="0.18em" color={C.gray}>{reels.length} reels</Text>
             </Flex>
             <List
@@ -180,8 +185,8 @@ export default function VideosSection() {
               {reels.map((r, i) => (
                 <ListItem key={r.title} className="dv-rv" flex="none" w={{ base: '68%', md: 'auto' }} scrollSnapAlign="center">
                   <Box
-                    as="a" href={r.url || IG_URL} target="_blank" rel="noopener noreferrer" aria-label={`Ver reel: ${r.title}, en Instagram`} data-group
-                    position="relative" display="block" aspectRatio="9 / 16" maxH="560px" w="100%" borderRadius="18px" overflow="hidden"
+                    as="button" type="button" onClick={() => setReel(r)} aria-label={`Ver reel: ${r.title}`} data-group
+                    position="relative" display="block" p={0} border={0} textAlign="left" cursor="pointer" aspectRatio="9 / 16" maxH="560px" w="100%" borderRadius="18px" overflow="hidden"
                     bg="#000" color="white" transition={`transform 160ms ${out}`}
                     _active={{ transform: 'scale(0.98)' }}
                     _focusVisible={{ outline: `2px solid ${C.acc}`, outlineOffset: '3px' }}
@@ -194,9 +199,7 @@ export default function VideosSection() {
                     <Image src={r.cover} alt="" loading="lazy" {...fill} transition={`transform 500ms ${out}`}
                       sx={{ ...onHover({ _groupHover: { transform: 'scale(1.04)' } }), ...noMotion }} />
                     <Flex as="span" position="absolute" top="14px" left="14px" right="14px" zIndex={2} justify="space-between" align="center">
-                      <Box as="span" {...label} fontSize="11px" letterSpacing="0.2em" bg="rgba(5,11,20,0.55)" p="6px 9px" borderRadius="7px">
-                        Reel {String(i + 1).padStart(2, '0')}
-                      </Box>
+                      
                       <Box as={FaInstagram} aria-hidden="true" w="22px" h="22px" />
                     </Flex>
                     <Box
@@ -223,6 +226,7 @@ export default function VideosSection() {
           </>
         )}
       </Box>
+      <ReelModal reel={reel} isOpen={!!reel} onClose={() => setReel(null)} profileUrl={IG_URL} />
     </Box>
   )
 }

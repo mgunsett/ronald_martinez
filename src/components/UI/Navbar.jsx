@@ -176,7 +176,7 @@ export default function Navbar() {
       >
         <Link href="#hero" onClick={(e) => go(e, '#hero')} aria-label={`Inicio · ${playerData.displayName}`}
           fontFamily="heading" fontSize="30px" letterSpacing="0.04em" _hover={{ textDecoration: 'none' }}>
-          {playerData.initials}_{playerData.number}
+          {playerData.initials}
         </Link>
         <Flex align="center" gap="26px">
           <Link href="#contact" onClick={(e) => go(e, '#contact')} display={{ base: 'none', md: 'block' }}
